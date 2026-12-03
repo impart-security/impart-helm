@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.48.0] - 2026-12-03
+
+### Added
+
+- `inspector.ruleWorkersPoolMaxLoaderUses` sets how many requests a rules worker serves before the inspector replaces it.
+
+### Changed
+
+- Bumped container versions
+  - `0.48.0` - [impartsecurity/inspector](https://hub.docker.com/r/impartsecurity/inspector/tags)
+  - `0.48.0` - [impartsecurity/control-node](https://hub.docker.com/r/impartsecurity/control-node/tags)
+  - `0.48.0` - [impartsecurity/k8s-webhook-injector](https://hub.docker.com/r/impartsecurity/k8s-webhook-injector/tags)
+  - `0.48.0` - [impartsecurity/k8s-sidecar-init](https://hub.docker.com/r/impartsecurity/k8s-sidecar-init/tags)
+
 ## [0.47.1] - 2026-10-30
 
 ### Changed

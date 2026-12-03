@@ -144,6 +144,7 @@ The sidecar injector supports the following annotations for customizing inspecto
 | `impart-inspector-sidecar-destination-addr` | Override destination address for the sidecar | string | `localhost:8080` |
 | `impart-inspector-grpc-listen-addr` | gRPC listener address for external processing | string | `:20212` |
 | `impart-inspector-grpc-extproc-max-body-size` | Maximum body size for gRPC external processing | string | `1048576` |
+| `impart-inspector-rule-workers-pool-max-loader-uses` | Requests a rules worker serves before the inspector replaces it. Overrides the Helm value `inspector.ruleWorkersPoolMaxLoaderUses`. Inspector default `10000`; minimum `1`. Start with `10` for LLM inspection | string | `"10"`, `"1000"` |
 | `impart-inspector-mode` | Sets the inspector operation mode | string | `ebpf`, `reverse_proxy`, `sidecar_proxy`, `tcp_server`, `log_stream_server`, `grpc_server`, `unix_socket_server`, `windows_named_pipe_server` |
 | `impart-inspector-image` | Override the inspector container image | string | `impart/inspector:v1.2.3` |
 | `impart-tcp-listen-addr` | TCP listener address | string | `:8080` |

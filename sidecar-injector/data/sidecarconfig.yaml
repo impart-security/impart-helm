@@ -108,6 +108,31 @@ containers:
     value: "{{ .Values.inspector.penaltyBoxDataEnabled }}"
   - name: INSPECTOR_RULE_WORKERS_POOL
     value: {{ .Values.inspector.ruleWorkersPool }}
+  {{- /* null counts as unset, so an override file can clear the value. */}}
+  {{- if not (kindIs "invalid" (index .Values.inspector "ruleWorkersPoolMaxLoaderUses")) }}
+  {{- /*
+    Check the raw value before int64 converts it: int64 turns true and 1.9 into
+    1, and reads a leading-zero string as octal. Accept integer numbers, whole
+    YAML numbers (float64) and decimal strings without a leading zero. int64
+    also stops Helm rendering a YAML number such as 1000000 as "1e+06".
+  */}}
+  {{- $rawMaxLoaderUses := .Values.inspector.ruleWorkersPoolMaxLoaderUses }}
+  {{- $isInteger := or (kindIs "int" $rawMaxLoaderUses) (kindIs "int64" $rawMaxLoaderUses) }}
+  {{- if kindIs "float64" $rawMaxLoaderUses }}
+  {{- $isInteger = eq $rawMaxLoaderUses (floor $rawMaxLoaderUses) }}
+  {{- else if kindIs "string" $rawMaxLoaderUses }}
+  {{- $isInteger = regexMatch "^[1-9][0-9]*$" $rawMaxLoaderUses }}
+  {{- end }}
+  {{- $maxLoaderUses := 0 }}
+  {{- if $isInteger }}
+  {{- $maxLoaderUses = $rawMaxLoaderUses | int64 }}
+  {{- end }}
+  {{- if or (not $isInteger) (lt $maxLoaderUses 1) (gt $maxLoaderUses 2147483647) }}
+  {{- fail "inspector.ruleWorkersPoolMaxLoaderUses must be an integer from 1 to 2147483647. Leave it unset for the inspector default (10000)." }}
+  {{- end }}
+  - name: INSPECTOR_RULE_WORKERS_POOL_MAX_LOADER_USES
+    value: "{{ $maxLoaderUses }}"
+  {{- end }}
   - name: INSPECTOR_SIGTERM_DELAY_SECONDS
     value: {{ .Values.inspector.sigtermDelaySeconds }}
   - name: INSPECTOR_IMPART_API_URL
